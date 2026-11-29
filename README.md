@@ -1,99 +1,95 @@
 # Final Project - UI Automation Test (Automation Exercise)
 
-> **Author / Pembuat:** Kholifah Dwi Annurrahma (`krhmaa`)  
-> **Repository:** `final_project_ui`  
+> **Penulis:** Kholifah Dwi Annurrahma  
+> **Repository:** `final_project_ui_Kholifah`  
 > **Target Website:** [https://www.automationexercise.com/](https://www.automationexercise.com/)
 
-UI Automation Testing untuk website **Automation Exercise** menggunakan **Pytest**, **Playwright**, dan **Allure Report** dengan implementasi design pattern **Page Object Model (POM)** dan **Pytest Fixtures**.
+Proyek automation testing untuk website **Automation Exercise** menggunakan **Pytest**, **Playwright**, dan **Allure Report**. Pengujian dibangun dengan konsep **Page Object Model (POM)** dan **Pytest Fixtures** agar struktur kode rapi, mudah dibaca, serta gampang dikembangkan ke depannya.
 
 ---
 
-## 📋 Fitur & Skenario Pengujian
+## Fitur dan Skenario Pengujian
 
 ### 1. Fitur Login (`tests/test_login.py`)
-| Tipe | Skenario | Deskripsi |
+| Tipe | Skenario | Keterangan |
 | :--- | :--- | :--- |
-| **Positive** | `test_login_successful_with_valid_credentials` | Login dengan email dan password valid, validasi teks *"Logged in as &lt;username&gt;"*. |
-| **Negative** | `test_login_failed_with_invalid_password` | Login dengan email valid dan password salah, validasi pesan error *"Your email or password is incorrect!"*. |
-| **Negative** | `test_login_failed_with_unregistered_email` | Login dengan email yang belum pernah terdaftar. |
-| **Negative** | `test_login_failed_with_empty_fields` | Klik login tanpa mengisi email dan password. |
+| **Positive** | `test_login_successful_with_valid_credentials` | Login dengan email dan password valid, lalu memverifikasi teks *"Logged in as &lt;username&gt;"*. |
+| **Negative** | `test_login_failed_with_invalid_password` | Login memakai email valid tapi password keliru, lalu mengecek pesan error *"Your email or password is incorrect!"*. |
+| **Negative** | `test_login_failed_with_unregistered_email` | Mencoba login memakai email yang belum terdaftar di sistem. |
+| **Negative** | `test_login_failed_with_empty_fields` | Menekan tombol login saat kolom email dan password masih kosong. |
 
-### 2. Fitur Search (`tests/test_search.py`)
-| Tipe | Skenario | Deskripsi |
+### 2. Fitur Pencarian Produk (`tests/test_search.py`)
+| Tipe | Skenario | Keterangan |
 | :--- | :--- | :--- |
-| **Positive** | `test_search_existing_product_positive` | Mencari produk dengan kata kunci valid (*"Dress"*), validasi judul *"Searched Products"* dan daftar produk yang sesuai. |
-| **Negative** | `test_search_non_existent_product_negative` | Mencari produk dengan kata kunci tidak ada (*"NonExistentProductKeywordXYZ999"*), validasi 0 produk ditemukan. |
+| **Positive** | `test_search_existing_product_positive` | Mencari produk dengan kata kunci yang ada (*"Dress"*), lalu memvalidasi judul *"Searched Products"* dan daftar produk yang muncul. |
+| **Negative** | `test_search_non_existent_product_negative` | Mencari produk dengan kata kunci acak yang tidak tersedia, lalu memastikan tidak ada produk yang tampil (0 item). |
 
 ### 3. Fitur Logout (`tests/test_logout.py`)
-| Tipe | Skenario | Deskripsi |
+| Tipe | Skenario | Keterangan |
 | :--- | :--- | :--- |
-| **Positive** | `test_logout_successful_positive` | Pengguna yang sedang login menekan tombol Logout, validasi diarahkan kembali ke `/login` dan form login muncul. |
-| **Negative** | `test_unauthenticated_user_logout_button_not_visible_negative` | Memastikan tombol logout tidak tersedia bagi pengguna guest/belum login. |
+| **Positive** | `test_logout_successful_positive` | Pengguna yang sudah login menekan tombol Logout, lalu diverifikasi bahwa halaman berpindah ke `/login` dan form login kembali terlihat. |
+| **Negative** | `test_unauthenticated_user_logout_button_not_visible_negative` | Memastikan tombol logout tidak muncul sama sekali untuk pengunjung yang belum melakukan login. |
 
 ---
 
-## 📁 Struktur Proyek (Page Object Model)
+## Struktur Folder Proyek
 
 ```text
 final_project_ui/
 ├── config/
-│   └── config.py             # URL dasar & timeout
+│   └── config.py             # Pengaturan URL dasar dan timeout
 ├── data/
-│   └── user_data.py          # Test data (kredensial valid, invalid, search keyword)
+│   └── user_data.py          # Data uji (kredensial login, keyword pencarian)
 ├── locators/
-│   ├── home_locators.py      # Selector elemen Home & Navbar
-│   ├── login_locators.py     # Selector elemen Form Login & Signup
-│   └── products_locators.py  # Selector elemen Pencarian & Daftar Produk
+│   ├── home_locators.py      # Selector elemen navigasi dan header
+│   ├── login_locators.py     # Selector form login dan registrasi
+│   └── products_locators.py  # Selector input pencarian dan daftar produk
 ├── pages/
-│   ├── base_page.py          # Class induk halaman
-│   ├── home_page.py          # Page Object Halaman Utama
-│   ├── login_page.py         # Page Object Halaman Login
-│   └── products_page.py      # Page Object Halaman Produk
+│   ├── base_page.py          # Class dasar berisi fungsi umum Playwright
+│   ├── home_page.py          # Interaksi halaman utama
+│   ├── login_page.py         # Interaksi halaman login
+│   └── products_page.py      # Interaksi halaman pencarian produk
 ├── tests/
-│   ├── test_login.py         # Test suite Login (Positive & Negative)
-│   ├── test_search.py        # Test suite Search (Positive & Negative)
-│   └── test_logout.py        # Test suite Logout (Positive & Negative)
-├── conftest.py               # Fixture browser Playwright & hook screenshot Allure
-├── pytest.ini                # Konfigurasi runner Pytest & Allure
-├── requirements.txt          # Dependensi Python
-└── README.md                 # Dokumentasi proyek
+│   ├── test_login.py         # Test suite login (skenario positif dan negatif)
+│   ├── test_search.py        # Test suite pencarian (skenario positif dan negatif)
+│   └── test_logout.py        # Test suite logout (skenario positif dan negatif)
+├── conftest.py               # Fixture browser Playwright dan tangkapan layar otomatis jika gagal
+├── pytest.ini                # Konfigurasi eksekusi Pytest dan path Allure
+├── requirements.txt          # Daftar package Python yang dibutuhkan
+└── README.md                 # Dokumentasi pengujian
 ```
 
 ---
 
-## 🚀 Panduan Menjalankan
+## Cara Menjalankan Pengujian
 
-### 1. Instalasi Dependensi
+### 1. Persiapan dan Instalasi Dependensi
+Pastikan Python 3.10 atau versi di atasnya sudah terpasang di komputer. Buka terminal pada folder proyek ini, lalu pasang dependensi:
 ```bash
 pip install -r requirements.txt
 playwright install chromium
 ```
 
-### 2. Menjalankan Pengujian
+### 2. Menjalankan Test
+Jalankan perintah berikut di terminal:
+
 ```bash
-# Menjalankan seluruh pengujian UI
+# Menjalankan seluruh pengujian (mode headless)
 pytest
 
-# Menjalankan hanya fitur login
+# Menjalankan pengujian per fitur
 pytest tests/test_login.py
-
-# Menjalankan hanya fitur search
 pytest tests/test_search.py
-
-# Menjalankan hanya fitur logout
 pytest tests/test_logout.py
 
-# Menjalankan dengan browser terbuka (Headed mode)
+# Menjalankan dengan tampilan browser (headed mode)
 # PowerShell:
 $env:HEADLESS="false"; pytest -v
 ```
 
-### 3. Menampilkan Allure Report
+### 3. Menampilkan Laporan Allure
+Setelah pengujian selesai, buka laporan interaktif Allure dengan perintah:
 ```bash
 allure serve allure-results
 ```
-Atau generate laporan HTML statis:
-```bash
-allure generate allure-results --clean -o allure-report
-allure open allure-report
-```
+Atau cukup klik dua kali file `serve_report.bat` jika menggunakan Windows.
